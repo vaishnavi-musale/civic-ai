@@ -216,7 +216,7 @@ const callGroq = async ({ model, messages, system, prompt, max_tokens = 1000, te
 const analyzeIssueImage = async (imageBase64, mimeType, userDescription) => {
   try {
     const result = await callGroq({
-      model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+      model: 'qwen/qwen3.8-27b',
       max_tokens: 2048,
       temperature: 0.2,
       system: 'Return ONLY valid JSON. No markdown, no thinking, no reasoning, NEVER use <think> tags.',
@@ -267,7 +267,7 @@ const checkDuplicate = async (newIssue, nearbyIssues) => {
 const verifyResolution = async (originalImageBase64, newImageBase64, issueDescription) => {
   try {
     const result = await callGroq({
-      model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+      model: 'qwen/qwen3.8-27b',
       max_tokens: 2048,
       temperature: 0.2,
       system: 'Return ONLY valid JSON. No markdown, no thinking, no reasoning, NEVER use <think> tags.',
